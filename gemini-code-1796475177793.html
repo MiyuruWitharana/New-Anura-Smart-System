@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.W Distributors Smart System - NEW ANURA STORES (pvt)Ltd.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #eef2f6;
+      color: #0f172a;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    .agency-logo-bg {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen md:h-screen flex flex-col md:overflow-hidden select-none bg-[#eef2f6]">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-slate-900 text-white px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-lg z-20 border-b border-slate-800">
+    <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+      <!-- AW DISTRIBUTOR LOGO -->
+      <div class="h-10 sm:h-12 px-2 rounded-xl bg-white flex items-center justify-center shadow-md border border-slate-200 shrink-0">
+        <img src="Add a subheading.png" alt="AW Distributor Logo" class="h-8 sm:h-10 w-auto object-contain" />
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-bold text-sm sm:text-lg tracking-wide leading-tight truncate">A.W Distributors Smart System</h1>
+        <p class="text-[11px] text-slate-400 hidden md:block">Daily Sales, Returns & Management Decision System</p>
+        <p class="text-[10px] sm:text-xs text-amber-300 font-semibold truncate">NEW ANURA STORES (pvt)Ltd.</p>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex items-center gap-2 flex-wrap">
+      <!-- New Load Button -->
+      <button onclick="openNewLoadModal()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition shadow-lg shadow-amber-600/20">
+        <i class="fa-solid fa-truck-ramp-box"></i>
+        <span>New Load</span>
+      </button>
+
+      <!-- Bills Counter Pill -->
+      <div class="bg-slate-800/90 border border-slate-700 px-2.5 sm:px-3.5 py-1.5 rounded-xl flex items-center gap-1.5">
+        <span class="text-[11px] sm:text-xs text-slate-400">Bills:</span>
+        <span id="header-bill-count" class="text-sm sm:text-base font-extrabold text-cyan-400 mono">0</span>
+      </div>
+
+      <!-- Add New Item Button -->
+      <button onclick="openItemModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-plus-circle text-cyan-400"></i>
+        <span>Add (<span id="total-item-count">0</span>)</span>
+      </button>
+
+      <!-- DECISION ANALYTICS BUTTON -->
+      <button onclick="openAnalyticsModal()" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-lg shadow-cyan-600/20">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Insights</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BILL COMPLETED CONFIRMATION MODAL -->
+  <div id="bill-done-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl transform transition-all space-y-4">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl shadow-inner">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900">බිල්පත ඇතුළත් කර අවසන්!</h2>
+        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mt-0.5">Bill Entry Completed & Recorded</p>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm space-y-1.5 text-left">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Bill No:</span>
+          <span id="done-bill-no" class="font-bold mono text-slate-900"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Shop / Customer:</span>
+          <span id="done-shop" class="font-bold text-slate-900"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Gross Sales Value:</span>
+          <span id="done-gross" class="font-semibold mono text-slate-700"></span>
+        </div>
+        <div class="flex justify-between text-rose-600">
+          <span>Returns Deducted:</span>
+          <span id="done-return" class="font-semibold mono"></span>
+        </div>
+        <div class="flex justify-between border-t border-slate-200 pt-1.5 text-base font-extrabold text-emerald-700">
+          <span>Net Bill Amount:</span>
+          <span id="done-net" class="mono"></span>
+        </div>
+      </div>
+      <button onclick="startNextBill()" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow flex items-center justify-center gap-2 transition">
+        <i class="fa-solid fa-plus"></i>
+        <span>අලුත් බිල්පතක් ඇතුළත් කරන්න (Enter Next Bill)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div id="workspace-grid" class="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden pb-16 md:pb-0">
+
+    <!-- LEFT PANEL: ITEM SELECTOR -->
+    <div id="left-items-panel" class="w-full md:w-[58%] flex flex-col bg-slate-100/80 border-b md:border-b-0 md:border-r border-slate-300 md:h-full">
+      
+      <!-- Search Bar & View Switcher -->
+      <div class="p-3 sm:p-3.5 bg-white border-b border-slate-200 flex items-center gap-2.5 sm:gap-3 shadow-2xs">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400"></i>
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="renderProducts()" 
+            placeholder="Search Item (Marshmellows, Chacha, Tipi, Wafers, Jelly, Toffee, Pepermint)..." 
+            class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white transition"
+          />
+        </div>
+
+        <!-- View Switcher: Cards vs List -->
+        <div class="flex bg-slate-200/80 p-1 rounded-xl shrink-0">
+          <button id="btn-card-view" onclick="setViewMode('card')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-grip"></i> <span class="hidden sm:inline">Cards</span>
+          </button>
+          <button id="btn-list-view" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-list"></i> <span class="hidden sm:inline">List</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Display Area -->
+      <div id="product-container" class="flex-1 md:overflow-y-auto p-3 sm:p-4">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: CURRENT BILL ENTRY (SOLD & RETURN) -->
+    <div id="right-bill-panel" class="w-full md:w-[42%] flex flex-col bg-white md:h-full shadow-xl">
+      
+      <!-- Bill Header Inputs -->
+      <div class="p-3 sm:p-3.5 bg-cyan-50/70 border-b border-cyan-200 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Bill Number *</label>
+          <input type="text" id="bill-number" placeholder="e.g. B-1045" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-bold mono bg-white focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Shop / Customer</label>
+          <input type="text" id="customer-name" placeholder="e.g. Perera Stores" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-medium bg-white focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Route / Rep</label>
+          <input type="text" id="route-name" placeholder="e.g. Deniyaya" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-medium bg-white focus:outline-none focus:border-cyan-500" />
+        </div>
+      </div>
+
+      <!-- Table Column Headers for Current Bill -->
+      <div class="px-3 py-2 bg-slate-800 text-white text-[11px] font-bold grid grid-cols-12 items-center">
+        <div class="col-span-5">ITEM NAME</div>
+        <div class="col-span-2 text-center text-emerald-400">SOLD QTY</div>
+        <div class="col-span-2 text-center text-rose-400">RETURN QTY</div>
+        <div class="col-span-3 text-right pr-2">NET (Rs.)</div>
+      </div>
+
+      <!-- Bill Items List -->
+      <div id="cart-items-container" class="flex-1 md:overflow-y-auto divide-y divide-slate-100 p-2 min-h-[180px]">
+        <div class="h-full flex flex-col items-center justify-center text-slate-400 py-8">
+          <i class="fa-solid fa-file-circle-plus text-4xl mb-2 text-slate-300"></i>
+          <p class="text-sm font-semibold">බිල්පතේ ඇති භාණ්ඩ තෝරන්න</p>
+          <p class="text-xs">Select items to enter Sold & Return quantities</p>
+        </div>
+      </div>
+
+      <!-- Bill Summary Footer -->
+      <div class="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-300 space-y-2.5">
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-white p-2 rounded-lg border border-slate-200 flex justify-between">
+            <span class="text-slate-500 font-semibold">Gross Sold:</span>
+            <span id="gross-sold-val" class="font-bold text-slate-800 mono">Rs. 0.00</span>
+          </div>
+          <div class="bg-rose-50 p-2 rounded-lg border border-rose-200 flex justify-between">
+            <span class="text-rose-600 font-semibold">Return (-):</span>
+            <span id="return-val
